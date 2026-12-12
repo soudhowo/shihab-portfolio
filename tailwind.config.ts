@@ -12,7 +12,23 @@ const config: Config = {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			display: ['var(--font-display)', 'Impact', 'sans-serif'],
+  			sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+  			mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+  			hand: ['var(--font-hand)', 'cursive'],
+  		},
   		colors: {
+  			coral: '#FF6F61',
+  			khaki: '#F0E68C',
+  			charcoal: '#4A4A4A',
+  			ink: '#111111',
+  			cream: '#FFFBEA',
+  			paper: 'var(--paper)',
+  			fg: 'var(--fg)',
+  			surface: 'var(--surface)',
+  			'surface-fg': 'var(--surface-fg)',
+  			line: 'var(--line)',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

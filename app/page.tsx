@@ -1,433 +1,481 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Github, Linkedin, Code, Brain, GraduationCap, Mail, ExternalLink, ChevronDown, Sparkles, Facebook, Instagram, Twitter, Phone, Sun, Moon } from "lucide-react"
+import Link from "next/link"
+import { useState } from "react"
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Brain,
+  Check,
+  Code,
+  Copy,
+  Facebook,
+  Github,
+  GraduationCap,
+  Instagram,
+  Linkedin,
+  Mail,
+  Phone,
+  Sparkles,
+  Twitter,
+} from "lucide-react"
+import { SiteNav } from "@/components/brutal/site-nav"
+import { Marquee } from "@/components/brutal/marquee"
+import { Reveal } from "@/components/brutal/reveal"
+import { SectionHeading } from "@/components/brutal/section-heading"
+import { DraggableSticker, KickBall, TypeRotator } from "@/components/brutal/hero-bits"
+
+const EMAIL = "sourjo.shihab1@gmail.com"
+
+const navLinks = [
+  { id: "hero", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "projects", label: "Work" },
+  { id: "skills", label: "Toolkit" },
+  { id: "contact", label: "Contact" },
+]
+
+const projects = [
+  {
+    title: "AI Code Assistant",
+    description:
+      "Intelligent code analysis and suggestions powered by AI. Built with Next.js and TypeScript, featuring modern UI components and real-time code analysis capabilities.",
+    tech: ["TypeScript", "Next.js", "React", "AI/ML", "Tailwind CSS"],
+    github: "https://github.com/soudhowo/ai-code-assistant",
+    demo: "",
+    tag: "AI",
+    color: "bg-khaki",
+  },
+  {
+    title: "Geodetic Survey Corporation Website",
+    description:
+      "Helped build a professional website for a government-registered land surveying company with over 20 years of experience. The website showcases their services, technologies, and nationwide coverage across Bangladesh.",
+    tech: ["React", "Next.js", "Tailwind CSS", "Responsive Design"],
+    github: "",
+    demo: "https://www.geodeticbd.com/",
+    tag: "Client work",
+    color: "bg-coral",
+  },
+  {
+    title: "Online Business SEO & Product Management",
+    description:
+      "Contributed to an online business by handling their SEO optimizations and product management. Improved search engine visibility and streamlined product operations for better customer experience.",
+    tech: ["SEO", "Product Management", "Digital Marketing", "Analytics"],
+    github: "",
+    demo: "",
+    tag: "Growth",
+    color: "bg-surface",
+  },
+]
+
+const skills: { category: string; items: string[]; color: string }[] = [
+  { category: "AI & Machine Learning", items: ["Python", "TensorFlow", "PyTorch", "Scikit-learn", "OpenCV"], color: "bg-coral" },
+  { category: "Web Development", items: ["React", "Next.js", "Node.js", "TypeScript", "Tailwind CSS"], color: "bg-khaki" },
+  { category: "Programming Languages", items: ["Python", "JavaScript", "Java", "C++", "SQL"], color: "bg-surface" },
+  { category: "Tools & Platforms", items: ["Git", "Docker", "AWS", "MongoDB", "PostgreSQL"], color: "bg-charcoal text-cream" },
+]
+
+const traits = [
+  { icon: Sparkles, title: "Problem Solver", text: "Love tackling complex algorithmic challenges", color: "bg-khaki" },
+  { icon: Code, title: "Full-Stack Developer", text: "Building end-to-end solutions with modern tech", color: "bg-coral" },
+  { icon: Brain, title: "AI Researcher", text: "Exploring the frontiers of machine learning", color: "bg-surface" },
+]
+
+const scoreboard = [
+  { value: "03", label: "Titles & awards" },
+  { value: "02", label: "Goals on debut" },
+  { value: "03", label: "Projects shipped" },
+  { value: "∞", label: "Hunger to win" },
+]
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/shihab-yousuf-b17475291/", icon: Linkedin, color: "bg-khaki" },
+  { label: "GitHub", href: "https://github.com/soudhowo", icon: Github, color: "bg-surface" },
+  { label: "Instagram", href: "https://www.instagram.com/soudhowo/", icon: Instagram, color: "bg-khaki" },
+  { label: "Facebook", href: "https://www.facebook.com/soudhowo", icon: Facebook, color: "bg-surface" },
+  { label: "X (Twitter)", href: "https://x.com/IamSHIHABYOUSUF", icon: Twitter, color: "bg-khaki" },
+  { label: "LeetCode", href: "https://leetcode.com/soudhowo", icon: Code, color: "bg-surface" },
+]
+
+const teaserPhotos = [
+  { src: "/img/thumb/sports3.webp", caption: "MVP on stage", rotate: -8 },
+  { src: "/img/thumb/lens-6.webp", caption: "sky on fire", rotate: 4 },
+  { src: "/img/thumb/life-1.webp", caption: "beach day", rotate: -3 },
+]
 
 export default function Portfolio() {
-  const [isVisible, setIsVisible] = useState(false)
-  const [activeSection, setActiveSection] = useState("hero")
-  const [isDarkMode, setIsDarkMode] = useState(true)
+  const [copied, setCopied] = useState(false)
 
-  useEffect(() => {
-    setIsVisible(true)
-
-    const handleScroll = () => {
-      const sections = ["hero", "about", "projects", "skills", "contact"]
-      const scrollPosition = window.scrollY + 100
-
-      for (const section of sections) {
-        const element = document.getElementById(section)
-        if (element) {
-          const { offsetTop, offsetHeight } = element
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section)
-            break
-          }
-        }
-      }
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {
+      window.location.href = `mailto:${EMAIL}`
     }
-
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
-  const scrollToSection = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" })
-  }
-
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode)
-  }
-
-  const projects = [
-    {
-      title: "AI Code Assistant",
-      description:
-        "Intelligent code analysis and suggestions powered by AI. Built with Next.js and TypeScript, featuring modern UI components and real-time code analysis capabilities.",
-      tech: ["TypeScript", "Next.js", "React", "AI/ML", "Tailwind CSS"],
-      github: "https://github.com/soudhowo/ai-code-assistant",
-      demo: "#",
-    },
-    {
-      title: "Geodetic Survey Corporation Website",
-      description:
-        "Helped build a professional website for a government-registered land surveying company with over 20 years of experience. The website showcases their services, technologies, and nationwide coverage across Bangladesh.",
-      tech: ["React", "Next.js", "Tailwind CSS", "Responsive Design"],
-      github: "#",
-      demo: "https://www.geodeticbd.com/",
-    },
-    {
-      title: "Online Business SEO & Product Management",
-      description:
-        "Contributed to an online business by handling their SEO optimizations and product management. Improved search engine visibility and streamlined product operations for better customer experience.",
-      tech: ["SEO", "Product Management", "Digital Marketing", "Analytics"],
-      github: "#",
-      demo: "#",
-    },
-  ]
-
-  const skills = {
-    "AI & Machine Learning": ["Python", "TensorFlow", "PyTorch", "Scikit-learn", "OpenCV"],
-    "Web Development": ["React", "Next.js", "Node.js", "TypeScript", "Tailwind CSS"],
-    "Programming Languages": ["Python", "JavaScript", "Java", "C++", "SQL"],
-    "Tools & Platforms": ["Git", "Docker", "AWS", "MongoDB", "PostgreSQL"],
   }
 
   return (
-    <div className={`min-h-screen text-white overflow-x-hidden relative transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
-      {/* Background Image with Overlay */}
-      <div 
-        className="fixed inset-0 z-0"
-        style={{
-          backgroundImage: `url('/background.jpg')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed'
-        }}
-      />
-      <div className={`absolute inset-0 z-0 transition-colors duration-300 ${isDarkMode ? 'bg-black/80' : 'bg-white/80'}`}></div>
-      <div className={`absolute inset-0 z-0 transition-colors duration-300 ${isDarkMode ? 'bg-gradient-to-t from-black/50 via-transparent to-black/30' : 'bg-gradient-to-t from-white/50 via-transparent to-white/30'}`}></div>
-      
-      {/* Content */}
-      <div className="relative z-10">
-      {/* Navigation */}
-        <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b transition-colors duration-300 ${isDarkMode ? 'bg-black/30 border-white/20' : 'bg-white/30 border-black/20'}`}>
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex justify-between items-center">
-              <div className={`text-xl font-bold transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-fingerpaint)' }}>
-              Shihab Yousuf
-            </div>
-              <div className="flex items-center space-x-8">
-            <div className="hidden md:flex space-x-8">
-              {["hero", "about", "projects", "skills", "contact"].map((section) => (
-                <button
-                  key={section}
-                  onClick={() => scrollToSection(section)}
-                      className={`capitalize transition-colors duration-300 ${
-                        activeSection === section 
-                          ? (isDarkMode ? 'text-white' : 'text-black') 
-                          : (isDarkMode ? 'text-white/70 hover:text-white' : 'text-black/70 hover:text-black')
-                      }`}
-                      style={{ fontFamily: 'var(--font-schoolbell)' }}
-                >
-                  {section === "hero" ? "Home" : section}
-                </button>
-              ))}
-                </div>
-                <div className="flex items-center space-x-4">
-                  <Button
-                    onClick={() => window.open("/life-beyond-code", "_self")}
-                    variant="outline"
-                    size="sm"
-                    className={`transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/30 hover:bg-white/20 text-white' : 'bg-black/10 border-black/30 hover:bg-black/20 text-black'}`}
-                    style={{ fontFamily: 'var(--font-schoolbell)' }}
-                  >
-                    Life Beyond Code
-                  </Button>
-                  <Button
-                    onClick={toggleTheme}
-                    variant="outline"
-                    size="sm"
-                    className={`transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/30 hover:bg-white/20 text-white' : 'bg-black/10 border-black/30 hover:bg-black/20 text-black'}`}
-                  >
-                    {isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-                  </Button>
-                </div>
-            </div>
-          </div>
-        </div>
-      </nav>
+    <div className="nb-dots min-h-screen overflow-x-hidden">
+      <SiteNav links={navLinks} />
 
-      {/* Hero Section */}
-      <section id="hero" className="min-h-screen flex items-center justify-center relative">
-          <div className={`absolute inset-0 transition-colors duration-300 ${isDarkMode ? 'bg-white/10' : 'bg-black/10'} animate-pulse`}></div>
-        <div
-          className={`container mx-auto px-6 text-center transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+      {/* ── HERO ─────────────────────────────────────── */}
+      <section id="hero" className="relative flex min-h-screen items-center pb-16 pt-32 md:pt-36">
+        <div className="container mx-auto grid items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
+          <div className="relative">
+            <Reveal className="nb-label mb-6 inline-flex items-center gap-2 border-[3px] border-ink bg-surface px-3 py-2 text-surface-fg">
+              <span className="h-2.5 w-2.5 animate-pulse bg-coral" /> CS @ BRAC<span className="hidden sm:inline">&nbsp;University</span> · Dhaka<span className="hidden sm:inline">, BD</span>
+            </Reveal>
+
+            <h1 className="font-display uppercase leading-[0.85]">
+              <Reveal as="span" className="block text-[clamp(3.6rem,13vw,10rem)]" delay={80}>
+                Shihab
+              </Reveal>
+              <Reveal as="span" className="mt-2 inline-block" delay={180} rotate={-6}>
+                <span className="inline-block -rotate-2 border-4 border-ink bg-coral px-3 text-[clamp(3.6rem,13vw,10rem)] text-ink shadow-[8px_8px_0_0_var(--shadow)] sm:px-5">
+                  Yousuf
+                </span>
+              </Reveal>
+            </h1>
+
+            <Reveal delay={300} className="mt-10 max-w-xl">
+              <p className="font-display text-2xl uppercase leading-tight sm:text-3xl">
+                I build{" "}
+                <TypeRotator
+                  words={["AI tools", "web apps", "smart systems", "clean UIs"]}
+                  className="bg-khaki px-2 text-ink"
+                />
+              </p>
+              <p className="mt-4 text-lg leading-relaxed opacity-85">
+                Computer Science student &amp; AI enthusiast, passionate about building innovative solutions that make a
+                difference. Off the keyboard, I win football trophies and chase skies with a camera.
+              </p>
+            </Reveal>
+
+            <Reveal delay={420} className="mt-10 flex flex-wrap gap-4">
+              <a href="#contact" className="nb-btn bg-ink text-cream">
+                <Mail className="h-4 w-4" /> Contact me
+              </a>
+              <a href="https://github.com/soudhowo" target="_blank" rel="noopener noreferrer" className="nb-btn bg-khaki text-ink">
+                <Github className="h-4 w-4" /> GitHub
+              </a>
+              <a href="https://leetcode.com/soudhowo" target="_blank" rel="noopener noreferrer" className="nb-btn bg-surface text-surface-fg">
+                <Code className="h-4 w-4" /> LeetCode
+              </a>
+            </Reveal>
+
+            <Reveal delay={520} className="mt-10">
+              <KickBall />
+            </Reveal>
+          </div>
+
+          {/* Photo + stickers */}
+          <Reveal delay={250} rotate={6} className="relative mx-auto w-full max-w-[26rem]">
+            <div className="absolute inset-0 translate-x-5 translate-y-5 border-[3px] border-ink bg-khaki" aria-hidden />
+            <div className="relative rotate-2 border-[3px] border-ink bg-surface p-3 pb-14 transition-transform duration-300 hover:rotate-0">
+              <img
+                src="/img/full/placeholder-user.webp"
+                alt="Shihab Yousuf"
+                className="aspect-[4/5] w-full border-[3px] border-ink object-cover"
+              />
+              <p className="absolute bottom-3 left-0 right-0 text-center font-hand text-2xl text-surface-fg">that&apos;s me :)</p>
+            </div>
+
+            <DraggableSticker className="-left-6 top-6 bg-coral sm:-left-12" rotate={-10}>
+              🤖 AI nerd
+            </DraggableSticker>
+            <DraggableSticker className="-right-3 top-1/3 bg-khaki sm:-right-10" rotate={8}>
+              🏆 BUFL&apos;10 MVP
+            </DraggableSticker>
+            <DraggableSticker className="-left-4 bottom-24 bg-paper text-fg sm:-left-14" rotate={5}>
+              📸 Photographer
+            </DraggableSticker>
+            <DraggableSticker className="-right-2 -bottom-4 bg-coral" rotate={-4}>
+              ⚽ Champion
+            </DraggableSticker>
+            <p className="nb-label absolute -bottom-12 left-0 right-0 text-center opacity-60">psst… drag the stickers</p>
+          </Reveal>
+        </div>
+
+        <a
+          href="#about"
+          className="nb-focus absolute bottom-6 left-1/2 hidden -translate-x-1/2 animate-bounce md:block"
+          aria-label="Scroll to about"
         >
-          <div className="mb-8">
-            <img
-                src="/placeholder-user.JPG"
-              alt="Shihab Yousuf"
-                className="w-48 h-48 rounded-full mx-auto mb-6 border-4 border-white/50 shadow-2xl object-cover"
-            />
-          </div>
-            <h1 className={`text-5xl md:text-7xl font-bold mb-6 transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-fingerpaint)' }}>
-            Shihab Yousuf
-          </h1>
-            <p className={`text-xl md:text-2xl mb-4 transition-colors duration-300 ${isDarkMode ? 'text-white/80' : 'text-black/80'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>Computer Science Student & AI Enthusiast</p>
-            <p className={`text-lg mb-8 max-w-2xl mx-auto transition-colors duration-300 ${isDarkMode ? 'text-white/70' : 'text-black/70'}`}>
-            Passionate about artificial intelligence and building innovative solutions that make a difference
-          </p>
-          <div className="flex justify-center space-x-4 mb-12">
-            <Button
-              onClick={() => window.open("https://github.com/soudhowo", "_blank")}
-              variant="outline"
-              size="lg"
-                className={`transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/30 hover:bg-white/20 text-white' : 'bg-black/10 border-black/30 hover:bg-black/20 text-black'}`}
-                style={{ fontFamily: 'var(--font-schoolbell)' }}
-            >
-              <Github className="mr-2 h-5 w-5" />
-              GitHub
-            </Button>
-            <Button
-              onClick={() => window.open("https://leetcode.com/soudhowo", "_blank")}
-              variant="outline"
-              size="lg"
-                className={`transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/30 hover:bg-white/20 text-white' : 'bg-black/10 border-black/30 hover:bg-black/20 text-black'}`}
-                style={{ fontFamily: 'var(--font-schoolbell)' }}
-            >
-              <Code className="mr-2 h-5 w-5" />
-              LeetCode
-            </Button>
-            <Button
-              onClick={() => scrollToSection("contact")}
-              size="lg"
-                className={`transition-colors duration-300 ${isDarkMode ? 'bg-white text-black hover:bg-white/90' : 'bg-black text-white hover:bg-black/90'}`}
-                style={{ fontFamily: 'var(--font-schoolbell)' }}
-            >
-              <Mail className="mr-2 h-5 w-5" />
-              Contact Me
-            </Button>
-          </div>
-          <div className="animate-bounce">
-            <ChevronDown
-                className={`h-8 w-8 mx-auto cursor-pointer transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`}
-              onClick={() => scrollToSection("about")}
-            />
-          </div>
-        </div>
+          <ArrowDown className="h-7 w-7" />
+        </a>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="py-20 relative">
-        <div className="container mx-auto px-6">
-            <h2 className={`text-4xl font-bold text-center mb-16 transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-fingerpaint)' }}>
-            About Me
-          </h2>
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-                <Card className={`transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/20' : 'bg-black/10 border-black/20'} backdrop-blur-md shadow-xl`}>
-                <CardContent className="p-8">
-                  <div className="flex items-center mb-4">
-                      <GraduationCap className={`h-6 w-6 mr-3 transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} />
-                      <h3 className={`text-xl font-semibold transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>Education</h3>
-                  </div>
-                    <p className={`transition-colors duration-300 ${isDarkMode ? 'text-white/90' : 'text-black/90'} mb-4`}>
-                    Currently pursuing Computer Science at BRAC University, where I'm diving deep into algorithms, data
-                    structures, and cutting-edge AI technologies.
-                  </p>
-                  <div className="flex items-center mb-4">
-                      <Brain className={`h-6 w-6 mr-3 transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} />
-                      <h3 className={`text-xl font-semibold transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>AI Passion</h3>
-                  </div>
-                    <p className={`transition-colors duration-300 ${isDarkMode ? 'text-white/90' : 'text-black/90'}`}>
-                    I'm fascinated by the potential of artificial intelligence to solve complex problems. From machine
-                    learning to neural networks, I love exploring how AI can transform industries and improve lives.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="space-y-6">
-                <div className={`flex items-center space-x-4 p-4 rounded-lg border backdrop-blur-sm transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/20' : 'bg-black/10 border-black/20'}`}>
-                  <Sparkles className="h-8 w-8 text-yellow-500" />
-                <div>
-                    <h4 className={`font-semibold transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>Problem Solver</h4>
-                    <p className={`transition-colors duration-300 ${isDarkMode ? 'text-white/80' : 'text-black/80'}`}>Love tackling complex algorithmic challenges</p>
-                  </div>
+      {/* ── MARQUEE ─────────────────────────────────── */}
+      <div className="relative z-10 -mx-4 -rotate-2 border-y-4 border-ink bg-coral py-4 font-display text-2xl uppercase text-ink sm:text-3xl">
+        <Marquee
+          items={["Computer Science", "AI Enthusiast", "Full-Stack Dev", "Inter-University Champion", "BUFL'10 MVP", "Photographer", "Gamer"]}
+        />
+      </div>
+
+      {/* ── ABOUT ───────────────────────────────────── */}
+      <section id="about" className="py-28 md:py-36">
+        <div className="container mx-auto px-4 sm:px-6">
+          <SectionHeading index="01" label="About me" title="Code. Kick. Click." kicker="A CS student who treats every bug like a final and every final like a bug to squash." />
+
+          <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
+            <Reveal className="nb-card p-7 sm:p-10">
+              <div className="mb-8">
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="nb-border flex h-11 w-11 items-center justify-center bg-khaki text-ink">
+                    <GraduationCap className="h-6 w-6" />
+                  </span>
+                  <h3 className="font-display text-2xl uppercase">Education</h3>
                 </div>
-                <div className={`flex items-center space-x-4 p-4 rounded-lg border backdrop-blur-sm transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/20' : 'bg-black/10 border-black/20'}`}>
-                  <Code className="h-8 w-8 text-green-500" />
-                  <div>
-                    <h4 className={`font-semibold transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>Full-Stack Developer</h4>
-                    <p className={`transition-colors duration-300 ${isDarkMode ? 'text-white/80' : 'text-black/80'}`}>Building end-to-end solutions with modern tech</p>
+                <p className="text-lg leading-relaxed">
+                  Currently pursuing Computer Science at <mark className="bg-khaki px-1 text-ink">BRAC University</mark>, where
+                  I&apos;m diving deep into algorithms, data structures, and cutting-edge AI technologies.
+                </p>
               </div>
+              <div>
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="nb-border flex h-11 w-11 items-center justify-center bg-coral text-ink">
+                    <Brain className="h-6 w-6" />
+                  </span>
+                  <h3 className="font-display text-2xl uppercase">AI Passion</h3>
                 </div>
-                <div className={`flex items-center space-x-4 p-4 rounded-lg border backdrop-blur-sm transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/20' : 'bg-black/10 border-black/20'}`}>
-                  <Brain className="h-8 w-8 text-blue-500" />
-                <div>
-                    <h4 className={`font-semibold transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>AI Researcher</h4>
-                    <p className={`transition-colors duration-300 ${isDarkMode ? 'text-white/80' : 'text-black/80'}`}>Exploring the frontiers of machine learning</p>
-                </div>
+                <p className="text-lg leading-relaxed">
+                  I&apos;m fascinated by the potential of artificial intelligence to solve complex problems. From machine
+                  learning to neural networks, I love exploring how AI can transform industries and improve lives.
+                </p>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            </Reveal>
 
-      {/* Projects Section */}
-        <section id="projects" className={`py-20 backdrop-blur-sm transition-colors duration-300 ${isDarkMode ? 'bg-black/30' : 'bg-white/30'}`}>
-        <div className="container mx-auto px-6">
-            <h2 className={`text-4xl font-bold text-center mb-16 transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-fingerpaint)' }}>
-            Featured Projects
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <Card
-                key={index}
-                  className={`transition-all duration-300 group shadow-xl ${isDarkMode ? 'bg-white/10 border-white/20 hover:bg-white/15' : 'bg-black/10 border-black/20 hover:bg-black/15'} backdrop-blur-md`}
-              >
-                <CardContent className="p-6">
-                    <h3 className={`text-xl font-semibold mb-3 transition-colors duration-300 group-hover:text-gray-600 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>
-                    {project.title}
-                  </h3>
-                    <p className={`mb-4 text-sm transition-colors duration-300 ${isDarkMode ? 'text-white/80' : 'text-black/80'}`}>{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.map((tech, techIndex) => (
-                      <Badge
-                        key={techIndex}
-                        variant="secondary"
-                          className={`transition-colors duration-300 ${isDarkMode ? 'bg-white/20 text-white border-white/30' : 'bg-black/20 text-black border-black/30'}`}
-                          style={{ fontFamily: 'var(--font-schoolbell)' }}
-                      >
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                  {project.github !== "#" || project.demo !== "#" ? (
-                    <div className="flex space-x-3">
-                      {project.github !== "#" && (
-                        <Button
-                          onClick={() => window.open(project.github, "_blank")}
-                          size="sm"
-                          variant="outline"
-                            className={`transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/30 hover:bg-white/20 text-white' : 'bg-black/10 border-black/30 hover:bg-black/20 text-black'}`}
-                            style={{ fontFamily: 'var(--font-schoolbell)' }}
-                        >
-                          <Github className="h-4 w-4 mr-2" />
-                          Code
-                        </Button>
-                      )}
-                      {project.demo !== "#" && (
-                        <Button
-                          onClick={() => window.open(project.demo, "_blank")}
-                          size="sm"
-                            className={`transition-colors duration-300 ${isDarkMode ? 'bg-white text-black hover:bg-white/90' : 'bg-black text-white hover:bg-black/90'}`}
-                            style={{ fontFamily: 'var(--font-schoolbell)' }}
-                        >
-                          <ExternalLink className="h-4 w-4 mr-2" />
-                          Demo
-                        </Button>
-                      )}
-                    </div>
-                  ) : null}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section id="skills" className="py-20">
-        <div className="container mx-auto px-6">
-            <h2 className={`text-4xl font-bold text-center mb-16 transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-fingerpaint)' }}>
-            Skills & Technologies
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {Object.entries(skills).map(([category, skillList], index) => (
-                <Card key={index} className={`transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/20' : 'bg-black/10 border-black/20'} backdrop-blur-md shadow-xl`}>
-                <CardContent className="p-6">
-                    <h3 className={`text-lg font-semibold mb-4 transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>{category}</h3>
-                  <div className="space-y-2">
-                    {skillList.map((skill, skillIndex) => (
-                      <div key={skillIndex} className="flex items-center">
-                          <div className={`w-2 h-2 rounded-full mr-3 transition-colors duration-300 ${isDarkMode ? 'bg-white' : 'bg-black'}`}></div>
-                          <span className={`text-sm transition-colors duration-300 ${isDarkMode ? 'text-white/90' : 'text-black/90'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>{skill}</span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-        <section id="contact" className={`py-20 backdrop-blur-sm transition-colors duration-300 ${isDarkMode ? 'bg-black/30' : 'bg-white/30'}`}>
-        <div className="container mx-auto px-6 text-center">
-            <h2 className={`text-3xl sm:text-4xl font-bold mb-8 px-4 transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} style={{ fontFamily: 'var(--font-fingerpaint)' }}>
-            Let's Connect
-          </h2>
-            <p className={`text-lg sm:text-xl mb-12 max-w-2xl mx-auto px-4 transition-colors duration-300 ${isDarkMode ? 'text-white/80' : 'text-black/80'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>
-            I'm always excited to discuss AI, collaborate on projects, or just chat about technology. Feel free to reach
-            out!
-          </p>
-            
-            {/* Contact Info */}
-            <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-8 mb-8">
-              <div className={`flex items-center justify-center sm:justify-start space-x-2 px-4 py-2 rounded-lg backdrop-blur-sm border transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/20' : 'bg-black/10 border-black/20'}`}>
-                <Mail className={`h-5 w-5 transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} />
-                <a 
-                  href="mailto:sourjo.shihab1@gmail.com"
-                  className={`text-sm sm:text-base transition-colors duration-300 hover:underline ${isDarkMode ? 'text-white/90 hover:text-white' : 'text-black/90 hover:text-black'}`} 
-                  style={{ fontFamily: 'var(--font-schoolbell)' }}
+            <div className="flex flex-col gap-5">
+              {traits.map(({ icon: Icon, title, text, color }, i) => (
+                <Reveal
+                  key={title}
+                  delay={i * 120}
+                  className={`nb-border nb-shadow nb-press flex items-center gap-4 p-5 ${color} ${color === "bg-surface" ? "text-surface-fg" : "text-ink"}`}
                 >
-                  sourjo.shihab1@gmail.com
-                </a>
-              </div>
-              <div className={`flex items-center justify-center sm:justify-start space-x-2 px-4 py-2 rounded-lg backdrop-blur-sm border transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/20' : 'bg-black/10 border-black/20'}`}>
-                <Phone className={`h-5 w-5 transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-black'}`} />
-                <span className={`text-sm sm:text-base transition-colors duration-300 ${isDarkMode ? 'text-white/90' : 'text-black/90'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>+880 1732309825</span>
-              </div>
+                  <span className="nb-border flex h-12 w-12 shrink-0 items-center justify-center bg-paper text-fg">
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <div>
+                    <h4 className="font-display text-lg uppercase">{title}</h4>
+                    <p className="text-sm opacity-90">{text}</p>
+                  </div>
+                </Reveal>
+              ))}
             </div>
-            
-            {/* Social Media */}
-            <div className="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
-            <Button
-                onClick={() => window.open("https://www.linkedin.com/in/shihab-yousuf-b17475291/", "_blank")}
-              size="lg"
-              variant="outline"
-                className={`w-full sm:w-auto transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/30 hover:bg-white/20 text-white' : 'bg-black/10 border-black/30 hover:bg-black/20 text-black'}`}
-                style={{ fontFamily: 'var(--font-schoolbell)' }}
-            >
-              <Linkedin className="h-5 w-5 mr-2" />
-              LinkedIn
-            </Button>
-            <Button
-                onClick={() => window.open("https://www.facebook.com/soudhowo", "_blank")}
-                size="lg"
-                variant="outline"
-                className={`w-full sm:w-auto transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/30 hover:bg-white/20 text-white' : 'bg-black/10 border-black/30 hover:bg-black/20 text-black'}`}
-                style={{ fontFamily: 'var(--font-schoolbell)' }}
-              >
-                <Facebook className="h-5 w-5 mr-2" />
-                Facebook
-              </Button>
-              <Button
-                onClick={() => window.open("https://www.instagram.com/soudhowo/", "_blank")}
-                size="lg"
-                variant="outline"
-                className={`w-full sm:w-auto transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/30 hover:bg-white/20 text-white' : 'bg-black/10 border-black/30 hover:bg-black/20 text-black'}`}
-                style={{ fontFamily: 'var(--font-schoolbell)' }}
-              >
-                <Instagram className="h-5 w-5 mr-2" />
-                Instagram
-              </Button>
-              <Button
-                onClick={() => window.open("https://x.com/IamSHIHABYOUSUF", "_blank")}
-              size="lg"
-              variant="outline"
-                className={`w-full sm:w-auto transition-colors duration-300 ${isDarkMode ? 'bg-white/10 border-white/30 hover:bg-white/20 text-white' : 'bg-black/10 border-black/30 hover:bg-black/20 text-black'}`}
-                style={{ fontFamily: 'var(--font-schoolbell)' }}
-            >
-                <Twitter className="h-5 w-5 mr-2" />
-                X (Twitter)
-            </Button>
+          </div>
+
+          {/* Scoreboard */}
+          <Reveal className="mt-10 border-[3px] border-ink bg-charcoal text-cream nb-shadow">
+            <div className="flex items-center justify-between border-b-[3px] border-ink bg-ink px-5 py-3">
+              <span className="nb-label text-khaki">The scoreboard</span>
+              <span className="nb-label flex items-center gap-2 text-coral">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-coral" /> Live
+              </span>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4">
+              {scoreboard.map(({ value, label }, i) => (
+                <div
+                  key={label}
+                  className={`flex flex-col items-center gap-2 p-6 text-center ${i % 2 === 0 ? "border-r-[3px]" : ""} ${
+                    i < 2 ? "border-b-[3px] md:border-b-0" : ""
+                  } border-ink md:border-r-[3px] md:last:border-r-0`}
+                >
+                  <span className="font-mono text-5xl font-bold text-khaki sm:text-6xl">{value}</span>
+                  <span className="nb-label opacity-80">{label}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── PROJECTS ────────────────────────────────── */}
+      <section id="projects" className="border-y-4 border-ink bg-khaki py-28 text-ink md:py-36 [--shadow:#111] [--line:#111]">
+        <div className="container mx-auto px-4 sm:px-6">
+          <SectionHeading index="02" label="Selected work" title="Things I built" accent="coral" kicker="Real projects for real people. Hover around, they don't bite." />
+
+          <div className="flex flex-col gap-10">
+            {projects.map((project, i) => {
+              const href = project.demo || project.github
+              return (
+                <Reveal key={project.title} rotate={i % 2 ? 2 : -2}>
+                  <article
+                    className={`group nb-border nb-press relative grid gap-6 p-6 shadow-[8px_8px_0_0_#111] sm:p-8 md:grid-cols-[auto_1fr_auto] md:items-start md:gap-10 ${
+                      project.color === "bg-surface" ? "bg-[#fffbea]" : project.color === "bg-coral" ? "bg-coral" : "bg-white"
+                    }`}
+                  >
+                    <span className="font-display text-7xl leading-none text-ink/90 transition-transform duration-300 group-hover:-rotate-6 md:text-8xl">
+                      0{i + 1}
+                    </span>
+                    <div>
+                      <span className="nb-label mb-3 inline-block border-2 border-ink bg-ink px-2 py-1 text-khaki">{project.tag}</span>
+                      <h3 className="mb-4 font-display text-3xl uppercase leading-tight sm:text-4xl">{project.title}</h3>
+                      <p className="mb-6 max-w-2xl text-base leading-relaxed sm:text-lg">{project.description}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {project.tech.map((t) => (
+                          <span key={t} className="nb-chip bg-white">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex flex-row gap-3 md:flex-col">
+                      {project.github ? (
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="nb-btn bg-white">
+                          <Github className="h-4 w-4" /> Code
+                        </a>
+                      ) : null}
+                      {project.demo ? (
+                        <a href={project.demo} target="_blank" rel="noopener noreferrer" className="nb-btn bg-ink text-cream">
+                          Live <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      ) : null}
+                      {!href ? <span className="nb-label border-2 border-dashed border-ink px-3 py-2">Private project</span> : null}
+                    </div>
+                  </article>
+                </Reveal>
+              )
+            })}
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-        <footer className={`py-8 border-t backdrop-blur-sm transition-colors duration-300 ${isDarkMode ? 'border-white/20 bg-black/20' : 'border-black/20 bg-white/20'}`}>
-        <div className="container mx-auto px-6 text-center">
-            <p className={`transition-colors duration-300 ${isDarkMode ? 'text-white/60' : 'text-black/60'}`} style={{ fontFamily: 'var(--font-schoolbell)' }}>© 2024 Shihab Yousuf. Built with Next.js and lots of vibes 😉</p>
+      {/* ── SKILLS ──────────────────────────────────── */}
+      <section id="skills" className="py-28 md:py-36">
+        <div className="container mx-auto px-4 sm:px-6">
+          <SectionHeading index="03" label="Skills & technologies" title="The toolkit" kicker="What I reach for when something needs building, training, or fixing at 3 AM." />
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {skills.map(({ category, items, color }, i) => (
+              <Reveal
+                key={category}
+                delay={i * 100}
+                className={`nb-border nb-shadow nb-press flex flex-col p-6 ${color} ${color === "bg-surface" ? "text-surface-fg" : color.includes("text-") ? "" : "text-ink"}`}
+              >
+                <span className="mb-6 font-mono text-sm font-bold">[{String(i + 1).padStart(2, "0")}]</span>
+                <h3 className="mb-6 font-display text-xl uppercase leading-tight">{category}</h3>
+                <ul className="mt-auto flex flex-wrap gap-2">
+                  {items.map((s) => (
+                    <li key={s} className="nb-chip bg-paper text-fg">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-24 border-y-[3px] border-ink bg-ink py-3 font-mono text-lg font-bold uppercase text-khaki">
+          <Marquee
+            reverse
+            speed={40}
+            separator="//"
+            items={["Python", "TensorFlow", "PyTorch", "React", "Next.js", "TypeScript", "Node.js", "Docker", "AWS", "PostgreSQL", "OpenCV", "C++"]}
+          />
+        </div>
+      </section>
+
+      {/* ── LIFE BEYOND CODE TEASER ─────────────────── */}
+      <section className="pb-28 md:pb-36">
+        <div className="container mx-auto px-4 sm:px-6">
+          <Reveal className="nb-card relative grid items-center gap-12 overflow-hidden p-8 sm:p-12 lg:grid-cols-2">
+            <div>
+              <span className="nb-label mb-4 inline-block border-2 border-ink bg-coral px-2 py-1 text-ink">Side B</span>
+              <h2 className="mb-5 font-display text-4xl uppercase leading-[0.95] sm:text-6xl">There&apos;s more to me than code.</h2>
+              <p className="mb-8 max-w-md text-lg leading-relaxed opacity-85">
+                Unsold at auction, then MVP and champion. A camera roll full of skies. A competitive streak that shows up in
+                every game. Come see the other side.
+              </p>
+              <Link href="/life-beyond-code" className="nb-btn bg-coral text-ink">
+                Life beyond code <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <Link href="/life-beyond-code" className="nb-focus relative block h-80 sm:h-96" aria-label="Open Life Beyond Code">
+              {teaserPhotos.map((p, i) => (
+                <figure
+                  key={p.src}
+                  className="absolute w-44 border-[3px] border-ink bg-white p-2 pb-8 shadow-[6px_6px_0_0_#111] transition-transform duration-300 hover:z-10 hover:scale-110 sm:w-52"
+                  style={{
+                    left: `${8 + i * 26}%`,
+                    top: `${i === 1 ? 8 : 18 + i * 4}%`,
+                    transform: `rotate(${p.rotate}deg)`,
+                  }}
+                >
+                  <span className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 rotate-2 bg-khaki/80 border border-ink/20" aria-hidden />
+                  <img src={p.src} alt="" className="aspect-square w-full object-cover" loading="lazy" />
+                  <figcaption className="absolute bottom-1 left-0 right-0 text-center font-hand text-lg text-ink">{p.caption}</figcaption>
+                </figure>
+              ))}
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── CONTACT ─────────────────────────────────── */}
+      <section id="contact" className="border-t-4 border-ink bg-coral py-28 text-ink md:py-36 [--shadow:#111] [--line:#111]">
+        <div className="container mx-auto px-4 sm:px-6">
+          <Reveal>
+            <span className="nb-label mb-6 inline-flex items-center gap-3">
+              <span className="nb-border bg-khaki px-2 py-1">§ 04</span> Let&apos;s connect
+            </span>
+            <h2 className="font-display text-[clamp(3rem,10vw,8.5rem)] uppercase leading-[0.85]">
+              Let&apos;s build
+              <br />
+              something <span className="inline-block -rotate-2 border-4 border-ink bg-khaki px-3">loud.</span>
+            </h2>
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed sm:text-xl">
+              I&apos;m always excited to discuss AI, collaborate on projects, or just chat about technology. Feel free to reach
+              out!
+            </p>
+          </Reveal>
+
+          <Reveal delay={150} className="mt-12 grid gap-5 md:grid-cols-2">
+            <div className="nb-border flex flex-col gap-4 bg-white p-6 shadow-[6px_6px_0_0_#111] sm:flex-row sm:items-center sm:justify-between">
+              <a href={`mailto:${EMAIL}`} className="nb-focus flex min-w-0 items-center gap-3 font-mono text-sm font-bold hover:underline sm:text-base">
+                <Mail className="h-5 w-5 shrink-0" />
+                <span className="truncate">{EMAIL}</span>
+              </a>
+              <button type="button" onClick={copyEmail} className="nb-btn shrink-0 bg-khaki px-3 py-2">
+                {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                {copied ? "Copied!" : "Copy"}
+              </button>
+            </div>
+            <a
+              href="tel:+8801732309825"
+              className="nb-border nb-press flex items-center gap-3 bg-white p-6 font-mono text-sm font-bold shadow-[6px_6px_0_0_#111] sm:text-base"
+            >
+              <Phone className="h-5 w-5" /> +880 1732309825
+            </a>
+          </Reveal>
+
+          <Reveal delay={250} className="mt-5 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
+            {socials.map(({ label, href, icon: Icon, color }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`nb-btn ${color === "bg-surface" ? "bg-white" : color} py-5`}
+              >
+                <Icon className="h-5 w-5" /> {label}
+              </a>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── FOOTER ──────────────────────────────────── */}
+      <footer className="border-t-4 border-ink bg-ink py-10 text-cream [--shadow:#F0E68C]">
+        <div className="container mx-auto flex flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6">
+          <p className="font-mono text-sm">© {new Date().getFullYear()} Shihab Yousuf. Built with Next.js and lots of vibes 😉</p>
+          <a href="#hero" className="nb-btn border-khaki bg-khaki px-3 py-2 text-ink">
+            Back to top ↑
+          </a>
         </div>
       </footer>
-      </div>
     </div>
   )
 }
