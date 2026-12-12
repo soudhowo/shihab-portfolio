@@ -54,7 +54,7 @@ export function SiteNav({ links, variant = "home" }: SiteNavProps) {
             }`}
           >
             {variant === "life" ? (
-              <Link href="/" className="nb-btn bg-khaki px-3 py-2 text-ink">
+              <Link href="/" className="nb-btn bg-amber px-3 py-2 text-ink">
                 <ArrowLeft className="h-4 w-4" />
                 <span className="hidden sm:inline">Back to work</span>
               </Link>
@@ -73,7 +73,7 @@ export function SiteNav({ links, variant = "home" }: SiteNavProps) {
                   key={id}
                   href={`#${id}`}
                   className={`nb-focus px-3 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors ${
-                    active === id ? "nb-border bg-khaki text-ink" : "border-[3px] border-transparent hover:bg-khaki/50"
+                    active === id ? "nb-border bg-amber text-ink" : "border-[3px] border-transparent hover:bg-amber/50"
                   }`}
                 >
                   {label}
@@ -91,7 +91,7 @@ export function SiteNav({ links, variant = "home" }: SiteNavProps) {
               <ThemeToggle />
               <button
                 type="button"
-                className="nb-btn bg-ink px-3 py-2 text-cream lg:hidden"
+                className="nb-btn bg-ink px-3 py-2 text-mist lg:hidden"
                 onClick={() => setOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={open}
@@ -105,7 +105,7 @@ export function SiteNav({ links, variant = "home" }: SiteNavProps) {
 
       {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-[60] flex flex-col bg-khaki text-ink transition-transform duration-500 lg:hidden ${
+        className={`fixed inset-0 z-[60] flex flex-col bg-amber text-ink transition-transform duration-500 lg:hidden ${
           open ? "translate-y-0" : "-translate-y-full"
         }`}
         aria-hidden={!open}

@@ -24,6 +24,7 @@ import { Marquee } from "@/components/brutal/marquee"
 import { Reveal } from "@/components/brutal/reveal"
 import { SectionHeading } from "@/components/brutal/section-heading"
 import { DraggableSticker, KickBall, TypeRotator } from "@/components/brutal/hero-bits"
+import { NameCipher } from "@/components/brutal/name-cipher"
 
 const EMAIL = "sourjo.shihab1@gmail.com"
 
@@ -44,7 +45,7 @@ const projects = [
     github: "https://github.com/soudhowo/ai-code-assistant",
     demo: "",
     tag: "AI",
-    color: "bg-khaki",
+    color: "bg-amber",
   },
   {
     title: "Geodetic Survey Corporation Website",
@@ -70,13 +71,13 @@ const projects = [
 
 const skills: { category: string; items: string[]; color: string }[] = [
   { category: "AI & Machine Learning", items: ["Python", "TensorFlow", "PyTorch", "Scikit-learn", "OpenCV"], color: "bg-coral" },
-  { category: "Web Development", items: ["React", "Next.js", "Node.js", "TypeScript", "Tailwind CSS"], color: "bg-khaki" },
+  { category: "Web Development", items: ["React", "Next.js", "Node.js", "TypeScript", "Tailwind CSS"], color: "bg-amber" },
   { category: "Programming Languages", items: ["Python", "JavaScript", "Java", "C++", "SQL"], color: "bg-surface" },
-  { category: "Tools & Platforms", items: ["Git", "Docker", "AWS", "MongoDB", "PostgreSQL"], color: "bg-charcoal text-cream" },
+  { category: "Tools & Platforms", items: ["Git", "Docker", "AWS", "MongoDB", "PostgreSQL"], color: "bg-navy text-mist" },
 ]
 
 const traits = [
-  { icon: Sparkles, title: "Problem Solver", text: "Love tackling complex algorithmic challenges", color: "bg-khaki" },
+  { icon: Sparkles, title: "Problem Solver", text: "Love tackling complex algorithmic challenges", color: "bg-amber" },
   { icon: Code, title: "Full-Stack Developer", text: "Building end-to-end solutions with modern tech", color: "bg-coral" },
   { icon: Brain, title: "AI Researcher", text: "Exploring the frontiers of machine learning", color: "bg-surface" },
 ]
@@ -89,11 +90,11 @@ const scoreboard = [
 ]
 
 const socials = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/shihab-yousuf-b17475291/", icon: Linkedin, color: "bg-khaki" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/shihab-yousuf-b17475291/", icon: Linkedin, color: "bg-amber" },
   { label: "GitHub", href: "https://github.com/soudhowo", icon: Github, color: "bg-surface" },
-  { label: "Instagram", href: "https://www.instagram.com/soudhowo/", icon: Instagram, color: "bg-khaki" },
+  { label: "Instagram", href: "https://www.instagram.com/soudhowo/", icon: Instagram, color: "bg-amber" },
   { label: "Facebook", href: "https://www.facebook.com/soudhowo", icon: Facebook, color: "bg-surface" },
-  { label: "X (Twitter)", href: "https://x.com/IamSHIHABYOUSUF", icon: Twitter, color: "bg-khaki" },
+  { label: "X (Twitter)", href: "https://x.com/IamSHIHABYOUSUF", icon: Twitter, color: "bg-amber" },
   { label: "LeetCode", href: "https://leetcode.com/soudhowo", icon: Code, color: "bg-surface" },
 ]
 
@@ -134,7 +135,7 @@ export default function Portfolio() {
               </Reveal>
               <Reveal as="span" className="mt-2 inline-block" delay={180} rotate={-6}>
                 <span className="inline-block -rotate-2 border-4 border-ink bg-coral px-3 text-[clamp(3.6rem,13vw,10rem)] text-ink shadow-[8px_8px_0_0_var(--shadow)] sm:px-5">
-                  Yousuf
+                  <NameCipher word="Yousuf" />
                 </span>
               </Reveal>
             </h1>
@@ -144,7 +145,7 @@ export default function Portfolio() {
                 I build{" "}
                 <TypeRotator
                   words={["AI tools", "web apps", "smart systems", "clean UIs"]}
-                  className="bg-khaki px-2 text-ink"
+                  className="bg-amber px-2 text-ink"
                 />
               </p>
               <p className="mt-4 text-lg leading-relaxed opacity-85">
@@ -154,10 +155,10 @@ export default function Portfolio() {
             </Reveal>
 
             <Reveal delay={420} className="mt-10 flex flex-wrap gap-4">
-              <a href="#contact" className="nb-btn bg-ink text-cream">
+              <a href="#contact" className="nb-btn bg-ink text-mist">
                 <Mail className="h-4 w-4" /> Contact me
               </a>
-              <a href="https://github.com/soudhowo" target="_blank" rel="noopener noreferrer" className="nb-btn bg-khaki text-ink">
+              <a href="https://github.com/soudhowo" target="_blank" rel="noopener noreferrer" className="nb-btn bg-amber text-ink">
                 <Github className="h-4 w-4" /> GitHub
               </a>
               <a href="https://leetcode.com/soudhowo" target="_blank" rel="noopener noreferrer" className="nb-btn bg-surface text-surface-fg">
@@ -172,7 +173,7 @@ export default function Portfolio() {
 
           {/* Photo + stickers */}
           <Reveal delay={250} rotate={6} className="relative mx-auto w-full max-w-[26rem]">
-            <div className="absolute inset-0 translate-x-5 translate-y-5 border-[3px] border-ink bg-khaki" aria-hidden />
+            <div className="absolute inset-0 translate-x-5 translate-y-5 border-[3px] border-ink bg-amber" aria-hidden />
             <div className="relative rotate-2 border-[3px] border-ink bg-surface p-3 pb-14 transition-transform duration-300 hover:rotate-0">
               <img
                 src="/img/full/placeholder-user.webp"
@@ -185,7 +186,7 @@ export default function Portfolio() {
             <DraggableSticker className="-left-6 top-6 bg-coral sm:-left-12" rotate={-10}>
               🤖 AI nerd
             </DraggableSticker>
-            <DraggableSticker className="-right-3 top-1/3 bg-khaki sm:-right-10" rotate={8}>
+            <DraggableSticker className="-right-3 top-1/3 bg-amber sm:-right-10" rotate={8}>
               🏆 BUFL&apos;10 MVP
             </DraggableSticker>
             <DraggableSticker className="-left-4 bottom-24 bg-paper text-fg sm:-left-14" rotate={5}>
@@ -223,13 +224,13 @@ export default function Portfolio() {
             <Reveal className="nb-card p-7 sm:p-10">
               <div className="mb-8">
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="nb-border flex h-11 w-11 items-center justify-center bg-khaki text-ink">
+                  <span className="nb-border flex h-11 w-11 items-center justify-center bg-amber text-ink">
                     <GraduationCap className="h-6 w-6" />
                   </span>
                   <h3 className="font-display text-2xl uppercase">Education</h3>
                 </div>
                 <p className="text-lg leading-relaxed">
-                  Currently pursuing Computer Science at <mark className="bg-khaki px-1 text-ink">BRAC University</mark>, where
+                  Currently pursuing Computer Science at <mark className="bg-amber px-1 text-ink">BRAC University</mark>, where
                   I&apos;m diving deep into algorithms, data structures, and cutting-edge AI technologies.
                 </p>
               </div>
@@ -267,9 +268,9 @@ export default function Portfolio() {
           </div>
 
           {/* Scoreboard */}
-          <Reveal className="mt-10 border-[3px] border-ink bg-charcoal text-cream nb-shadow">
+          <Reveal className="mt-10 border-[3px] border-ink bg-navy text-mist nb-shadow">
             <div className="flex items-center justify-between border-b-[3px] border-ink bg-ink px-5 py-3">
-              <span className="nb-label text-khaki">The scoreboard</span>
+              <span className="nb-label text-amber">The scoreboard</span>
               <span className="nb-label flex items-center gap-2 text-coral">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-coral" /> Live
               </span>
@@ -282,7 +283,7 @@ export default function Portfolio() {
                     i < 2 ? "border-b-[3px] md:border-b-0" : ""
                   } border-ink md:border-r-[3px] md:last:border-r-0`}
                 >
-                  <span className="font-mono text-5xl font-bold text-khaki sm:text-6xl">{value}</span>
+                  <span className="font-mono text-5xl font-bold text-amber sm:text-6xl">{value}</span>
                   <span className="nb-label opacity-80">{label}</span>
                 </div>
               ))}
@@ -292,7 +293,7 @@ export default function Portfolio() {
       </section>
 
       {/* ── PROJECTS ────────────────────────────────── */}
-      <section id="projects" className="border-y-4 border-ink bg-khaki py-28 text-ink md:py-36 [--shadow:#111] [--line:#111]">
+      <section id="projects" className="border-y-4 border-ink bg-amber py-28 text-ink md:py-36 [--shadow:#111] [--line:#111]">
         <div className="container mx-auto px-4 sm:px-6">
           <SectionHeading index="02" label="Selected work" title="Things I built" accent="coral" kicker="Real projects for real people. Hover around, they don't bite." />
 
@@ -303,14 +304,14 @@ export default function Portfolio() {
                 <Reveal key={project.title} rotate={i % 2 ? 2 : -2}>
                   <article
                     className={`group nb-border nb-press relative grid gap-6 p-6 shadow-[8px_8px_0_0_#111] sm:p-8 md:grid-cols-[auto_1fr_auto] md:items-start md:gap-10 ${
-                      project.color === "bg-surface" ? "bg-[#fffbea]" : project.color === "bg-coral" ? "bg-coral" : "bg-white"
+                      project.color === "bg-surface" ? "bg-white" : project.color === "bg-coral" ? "bg-coral" : "bg-white"
                     }`}
                   >
                     <span className="font-display text-7xl leading-none text-ink/90 transition-transform duration-300 group-hover:-rotate-6 md:text-8xl">
                       0{i + 1}
                     </span>
                     <div>
-                      <span className="nb-label mb-3 inline-block border-2 border-ink bg-ink px-2 py-1 text-khaki">{project.tag}</span>
+                      <span className="nb-label mb-3 inline-block border-2 border-ink bg-ink px-2 py-1 text-amber">{project.tag}</span>
                       <h3 className="mb-4 font-display text-3xl uppercase leading-tight sm:text-4xl">{project.title}</h3>
                       <p className="mb-6 max-w-2xl text-base leading-relaxed sm:text-lg">{project.description}</p>
                       <div className="flex flex-wrap gap-2">
@@ -328,7 +329,7 @@ export default function Portfolio() {
                         </a>
                       ) : null}
                       {project.demo ? (
-                        <a href={project.demo} target="_blank" rel="noopener noreferrer" className="nb-btn bg-ink text-cream">
+                        <a href={project.demo} target="_blank" rel="noopener noreferrer" className="nb-btn bg-ink text-mist">
                           Live <ArrowUpRight className="h-4 w-4" />
                         </a>
                       ) : null}
@@ -368,7 +369,7 @@ export default function Portfolio() {
           </div>
         </div>
 
-        <div className="mt-24 border-y-[3px] border-ink bg-ink py-3 font-mono text-lg font-bold uppercase text-khaki">
+        <div className="mt-24 border-y-[3px] border-ink bg-ink py-3 font-mono text-lg font-bold uppercase text-amber">
           <Marquee
             reverse
             speed={40}
@@ -404,7 +405,7 @@ export default function Portfolio() {
                     transform: `rotate(${p.rotate}deg)`,
                   }}
                 >
-                  <span className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 rotate-2 bg-khaki/80 border border-ink/20" aria-hidden />
+                  <span className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 rotate-2 bg-amber/80 border border-ink/20" aria-hidden />
                   <img src={p.src} alt="" className="aspect-square w-full object-cover" loading="lazy" />
                   <figcaption className="absolute bottom-1 left-0 right-0 text-center font-hand text-lg text-ink">{p.caption}</figcaption>
                 </figure>
@@ -419,12 +420,12 @@ export default function Portfolio() {
         <div className="container mx-auto px-4 sm:px-6">
           <Reveal>
             <span className="nb-label mb-6 inline-flex items-center gap-3">
-              <span className="nb-border bg-khaki px-2 py-1">§ 04</span> Let&apos;s connect
+              <span className="nb-border bg-amber px-2 py-1">§ 04</span> Let&apos;s connect
             </span>
             <h2 className="font-display text-[clamp(3rem,10vw,8.5rem)] uppercase leading-[0.85]">
               Let&apos;s build
               <br />
-              something <span className="inline-block -rotate-2 border-4 border-ink bg-khaki px-3">loud.</span>
+              something <span className="inline-block -rotate-2 border-4 border-ink bg-amber px-3">loud.</span>
             </h2>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed sm:text-xl">
               I&apos;m always excited to discuss AI, collaborate on projects, or just chat about technology. Feel free to reach
@@ -438,7 +439,7 @@ export default function Portfolio() {
                 <Mail className="h-5 w-5 shrink-0" />
                 <span className="truncate">{EMAIL}</span>
               </a>
-              <button type="button" onClick={copyEmail} className="nb-btn shrink-0 bg-khaki px-3 py-2">
+              <button type="button" onClick={copyEmail} className="nb-btn shrink-0 bg-amber px-3 py-2">
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 {copied ? "Copied!" : "Copy"}
               </button>
@@ -468,10 +469,10 @@ export default function Portfolio() {
       </section>
 
       {/* ── FOOTER ──────────────────────────────────── */}
-      <footer className="border-t-4 border-ink bg-ink py-10 text-cream [--shadow:#F0E68C]">
+      <footer className="border-t-4 border-ink bg-ink py-10 text-mist [--shadow:#F39C12]">
         <div className="container mx-auto flex flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6">
           <p className="font-mono text-sm">© {new Date().getFullYear()} Shihab Yousuf. Built with Next.js and lots of vibes 😉</p>
-          <a href="#hero" className="nb-btn border-khaki bg-khaki px-3 py-2 text-ink">
+          <a href="#hero" className="nb-btn border-amber bg-amber px-3 py-2 text-ink">
             Back to top ↑
           </a>
         </div>

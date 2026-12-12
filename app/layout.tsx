@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Archivo_Black, Space_Grotesk, Space_Mono, Schoolbell } from "next/font/google"
 import "./globals.css"
+import { MusicPlayer } from "@/components/brutal/music-player"
 
 const display = Archivo_Black({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" })
 const sans = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-sans", display: "swap" })
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#FFFBEA",
+  themeColor: "#EDEDED",
 }
 
 // Runs before paint so the saved theme never flashes.
@@ -32,7 +33,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        {children}
+        <MusicPlayer />
+      </body>
     </html>
   )
 }

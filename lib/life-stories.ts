@@ -14,7 +14,7 @@ export type Story = {
   subtitle: string
   description: string
   achievements: string[]
-  accent: "coral" | "khaki" | "charcoal" | "paper"
+  accent: "coral" | "amber" | "navy" | "paper"
   photos: Photo[]
   gif?: { src: string; caption: string }
   gamingProfiles?: { platform: string; handle: string; url?: string }[]
@@ -50,7 +50,7 @@ export const stories: Story[] = [
     description:
       "Not flexing but I think I have the eye of the photographer xD Or that's what my mom used to say. Nevertheless, I stop when there's a sky or I don't know when something catches my eye maybe?",
     achievements: ["Street Photography", "Nature Photography"],
-    accent: "khaki",
+    accent: "amber",
     photos: [
       { name: "lens-2", caption: "path to the sea" },
       { name: "lens-3", caption: "look up" },
@@ -72,7 +72,7 @@ export const stories: Story[] = [
     description:
       "As I said, I used to play for fun. Then I don't know when it became all competitive. Maybe it's my hunger to win or just the ego that hates to lose. Either way, not a fun time (unless I win xD)",
     achievements: ["FPS games", "open world survival", "Esports Interest"],
-    accent: "charcoal",
+    accent: "navy",
     photos: [],
     gamingProfiles: [
       { platform: "Discord", handle: "skinnyscorpio" },

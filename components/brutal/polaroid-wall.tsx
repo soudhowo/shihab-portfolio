@@ -48,10 +48,10 @@ export function PolaroidWall({ photos, gif, storyTitle }: { photos: Photo[]; gif
               >
                 <span
                   aria-hidden
-                  className="absolute -top-4 left-1/2 z-10 h-7 w-20 -translate-x-1/2 border border-ink/10 bg-khaki/85"
+                  className="absolute -top-4 left-1/2 z-10 h-7 w-20 -translate-x-1/2 border border-ink/10 bg-amber/85"
                   style={{ transform: `translateX(-50%) rotate(${-tilt * 0.6}deg)` }}
                 />
-                <span className="relative block aspect-square overflow-hidden border-2 border-ink bg-charcoal">
+                <span className="relative block aspect-square overflow-hidden border-2 border-ink bg-navy">
                   <img
                     src={item.thumb}
                     alt={item.caption}
@@ -119,7 +119,7 @@ function Lightbox({ items, start, onClose, storyTitle }: { items: Item[]; start:
       role="dialog"
       aria-modal="true"
       aria-label={`${storyTitle} photos`}
-      className="nb-dots fixed inset-0 z-[80] flex flex-col bg-charcoal/95 text-cream [--dots:rgba(240,230,140,0.12)]"
+      className="nb-dots fixed inset-0 z-[80] flex flex-col bg-navy/95 text-mist [--dots:rgba(123,123,123,0.4)]"
       onClick={onClose}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -130,11 +130,11 @@ function Lightbox({ items, start, onClose, storyTitle }: { items: Item[]; start:
       }}
     >
       <div className="flex items-center justify-between p-4 sm:p-6" onClick={(e) => e.stopPropagation()}>
-        <span className="nb-label border-2 border-ink bg-khaki px-2 py-1 text-ink">
+        <span className="nb-label border-2 border-ink bg-amber px-2 py-1 text-ink">
           {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
         </span>
         <div className="flex gap-3 [--shadow:#111]">
-          <button type="button" onClick={() => setPlaying((p) => !p)} className="nb-btn bg-khaki px-3 py-2 text-ink" aria-label={playing ? "Pause slideshow" : "Play slideshow"}>
+          <button type="button" onClick={() => setPlaying((p) => !p)} className="nb-btn bg-amber px-3 py-2 text-ink" aria-label={playing ? "Pause slideshow" : "Play slideshow"}>
             {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             <span className="hidden sm:inline">{playing ? "Pause" : "Slideshow"}</span>
           </button>
@@ -161,7 +161,7 @@ function Lightbox({ items, start, onClose, storyTitle }: { items: Item[]; start:
               e.stopPropagation()
               go(-1)
             }}
-            className="nb-btn absolute left-2 top-1/2 -translate-y-1/2 bg-khaki px-3 py-3 text-ink sm:left-6"
+            className="nb-btn absolute left-2 top-1/2 -translate-y-1/2 bg-amber px-3 py-3 text-ink sm:left-6"
             aria-label="Previous photo"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -172,7 +172,7 @@ function Lightbox({ items, start, onClose, storyTitle }: { items: Item[]; start:
               e.stopPropagation()
               go(1)
             }}
-            className="nb-btn absolute right-2 top-1/2 -translate-y-1/2 bg-khaki px-3 py-3 text-ink sm:right-6"
+            className="nb-btn absolute right-2 top-1/2 -translate-y-1/2 bg-amber px-3 py-3 text-ink sm:right-6"
             aria-label="Next photo"
           >
             <ChevronRight className="h-5 w-5" />
