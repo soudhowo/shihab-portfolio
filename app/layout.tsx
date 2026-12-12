@@ -1,40 +1,42 @@
-import type { Metadata } from 'next'
-import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
-import './globals.css'
+import type { Metadata, Viewport } from "next"
+import { Archivo_Black, Space_Grotesk, Space_Mono, Schoolbell } from "next/font/google"
+import "./globals.css"
+import { MusicPlayer } from "@/components/brutal/music-player"
+
+const display = Archivo_Black({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" })
+const sans = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-sans", display: "swap" })
+const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono", display: "swap" })
+const hand = Schoolbell({ subsets: ["latin"], weight: "400", variable: "--font-hand", display: "swap" })
 
 export const metadata: Metadata = {
-  title: 'Shihab Yousuf - Portfolio',
-  description: 'Computer Science Student & AI Enthusiast - Personal Portfolio',
-  generator: 'Next.js',
-  icons: {
-    icon: '/alogo.jpg',
-  },
+  title: "Shihab Yousuf · Portfolio",
+  description: "Computer Science student at BRAC University, AI enthusiast, footballer and photographer.",
+  generator: "Next.js",
+  icons: { icon: "/alogo.jpg" },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html lang="en">
-      <head>
-        <link rel="icon" href="/alogo.jpg" type="image/jpeg" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Schoolbell&family=Fingerpaint&display=swap" rel="stylesheet" />
-        <style>{`
-html {
-  font-family: ${GeistSans.style.fontFamily};
-  --font-sans: ${GeistSans.variable};
-  --font-mono: ${GeistMono.variable};
-  --font-schoolbell: 'Schoolbell', cursive;
-  --font-fingerpaint: 'Fingerpaint', cursive;
+export const viewport: Viewport = {
+  themeColor: "#EDEDED",
 }
-        `}</style>
+
+// Runs before paint so the saved theme never flashes.
+const themeScript = `try{var t=localStorage.getItem('nb-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t}}catch(e){}`
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${display.variable} ${sans.variable} ${mono.variable} ${hand.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body className="font-sans">
+        {children}
+        <MusicPlayer />
+      </body>
     </html>
   )
 }
